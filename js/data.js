@@ -1,4 +1,4 @@
-// ─── Solution Definitions ────────────────────────────────────────────────────
+﻿// ─── Solution Definitions ────────────────────────────────────────────────────
 const SOLUTIONS = {
   'rain-gardens': {
     id: 'rain-gardens',
@@ -210,7 +210,7 @@ const CITIES = [
       'stormwater-retention': 75
     },
     recommendedSolution: 'green-roofs',
-    scoreExplanation: 'NYC\'s extreme urban density (28,317 people/mi²), 72% impervious cover, and 460 combined sewer outfalls make Green Roofs the highest-impact solution. Each sq ft of green roof absorbs rainfall that would otherwise trigger CSO events. The city\'s own Green Infrastructure Plan targets 1.5" of rainfall capture. Land scarcity makes large-scale wetlands impractical, while green roofs leverage the existing building stock — the city has over 1 billion sq ft of rooftop area.'
+    scoreExplanation: 'NYC\'s extreme urban density (28,317 people/mi²), 72% impervious cover, and 460 combined sewer outfalls make Green Roofs the highest-impact solution. Each sq ft of green roof absorbs rainfall that would otherwise trigger CSO events. The city\'s own Green Infrastructure Plan targets 1.5" of rainfall capture. Land scarcity makes large-scale wetlands impractical, while green roofs leverage the existing building stock, the city has over 1 billion sq ft of rooftop area.'
   },
   {
     id: 'los-angeles',
@@ -269,7 +269,7 @@ const CITIES = [
       'stormwater-retention': 72
     },
     recommendedSolution: 'permeable-pavement',
-    scoreExplanation: 'LA\'s low annual rainfall (14.7 in/yr) but high intensity events and 65% impervious cover make Permeable Pavement the top solution. Unlike rain gardens that require soil infiltration capacity (limited in LA\'s compacted soils and clay layers), permeable pavement captures the first-flush runoff — which carries the highest pollutant concentrations. LA\'s vast parking infrastructure (estimated 18.6 million spaces in LA County) offers massive retrofit potential.'
+    scoreExplanation: 'LA\'s low annual rainfall (14.7 in/yr) but high intensity events and 65% impervious cover make Permeable Pavement the top solution. Unlike rain gardens that require soil infiltration capacity (limited in LA\'s compacted soils and clay layers), permeable pavement captures the first-flush runoff, which carries the highest pollutant concentrations. LA\'s vast parking infrastructure (estimated 18.6 million spaces in LA County) offers massive retrofit potential.'
   },
   {
     id: 'houston',
@@ -328,7 +328,7 @@ const CITIES = [
       'stormwater-retention': 91
     },
     recommendedSolution: 'stormwater-retention',
-    scoreExplanation: 'Houston is the flooding capital of the US — Hurricane Harvey deposited 60 inches of rain over 4 days, and the city floods repeatedly from smaller events. Stormwater Retention scores highest because Houston\'s flat topography and extreme rainfall intensity (design storms regularly exceed 100-year return periods) require volume-based solutions. The city has already invested heavily in detention basins; expanding this network is the most cost-effective path. Constructed Wetlands rank second for Galveston Bay nutrient reduction.'
+    scoreExplanation: 'Houston is the flooding capital of the US, Hurricane Harvey deposited 60 inches of rain over 4 days, and the city floods repeatedly from smaller events. Stormwater Retention scores highest because Houston\'s flat topography and extreme rainfall intensity (design storms regularly exceed 100-year return periods) require volume-based solutions. The city has already invested heavily in detention basins; expanding this network is the most cost-effective path. Constructed Wetlands rank second for Galveston Bay nutrient reduction.'
   },
   {
     id: 'seattle',
@@ -387,7 +387,7 @@ const CITIES = [
       'stormwater-retention': 62
     },
     recommendedSolution: 'bioswales',
-    scoreExplanation: 'Seattle\'s dominant threat is PAH-contaminated road runoff killing coho salmon in Puget Sound tributaries — a well-documented phenomenon where >90% of coho die before spawning after contact with highway stormwater (Tian et al., 2021). Bioswales placed along roadway corridors intercept this runoff at the source. Seattle has already proven this with its Green Streets program; expanding it city-wide represents the highest-impact intervention. The city\'s linear street grid and moderate rainfall (38.6 in/yr) favor vegetated channels over retention basins.'
+    scoreExplanation: 'Seattle\'s dominant threat is PAH-contaminated road runoff killing coho salmon in Puget Sound tributaries, a well-documented phenomenon where >90% of coho die before spawning after contact with highway stormwater (Tian et al., 2021). Bioswales placed along roadway corridors intercept this runoff at the source. Seattle has already proven this with its Green Streets program; expanding it city-wide represents the highest-impact intervention. The city\'s linear street grid and moderate rainfall (38.6 in/yr) favor vegetated channels over retention basins.'
   },
   {
     id: 'boston',
@@ -505,7 +505,7 @@ const CITIES = [
       'stormwater-retention': 85
     },
     recommendedSolution: 'constructed-wetlands',
-    scoreExplanation: 'New Orleans sits at the confluence of two catastrophic water quality problems: urban nutrient discharge to Lake Pontchartrain and catastrophic coastal wetland loss feeding the Gulf dead zone. Constructed Wetlands score highest because restoration of coastal marsh systems simultaneously addresses both — filtering nutrients before they reach open water while rebuilding the land buffer lost at a rate of 25–35 sq miles/year. Louisiana\'s Coastal Master Plan prioritizes exactly this approach. The city\'s extreme rainfall (62.7 in/yr) ensures constructed wetlands remain hydrated and biologically active year-round.'
+    scoreExplanation: 'New Orleans sits at the confluence of two catastrophic water quality problems: urban nutrient discharge to Lake Pontchartrain and catastrophic coastal wetland loss feeding the Gulf dead zone. Constructed Wetlands score highest because restoration of coastal marsh systems simultaneously addresses both, filtering nutrients before they reach open water while rebuilding the land buffer lost at a rate of 25–35 sq miles/year. Louisiana\'s Coastal Master Plan prioritizes exactly this approach. The city\'s extreme rainfall (62.7 in/yr) ensures constructed wetlands remain hydrated and biologically active year-round.'
   },
   {
     id: 'tampa',
@@ -528,7 +528,7 @@ const CITIES = [
       'Tampa Bay nitrogen levels drive recurring algal blooms and seagrass decline',
       'Karenia brevis (red tide) blooms worsened by nutrient enrichment from coastal runoff',
       'Piney Point phosphogypsum stack spill (2021) released 215M gallons of nutrient-rich water to Tampa Bay',
-      'Seagrass acreage declined from 41,655 acres (2016) to 34,096 acres (2022) — TBEP'
+      'Seagrass acreage declined from 41,655 acres (2016) to 34,096 acres (2022) - TBEP'
     ],
     runoffSources: [
       'Urban stormwater from rapidly expanding suburban development in Hillsborough County',
@@ -564,7 +564,7 @@ const CITIES = [
       'stormwater-retention': 78
     },
     recommendedSolution: 'constructed-wetlands',
-    scoreExplanation: 'Tampa Bay\'s ongoing seagrass crisis and recurring red tide events point to nutrient over-enrichment as the primary driver. Constructed Wetlands at the Bay fringe have the highest removal efficiency for nitrogen and phosphorus — the exact nutrients that fuel Karenia brevis blooms and crowd out seagrass. The Tampa Bay Estuary Program has already documented that every pound of nitrogen reduced from the watershed translates to measurable seagrass recovery. The city\'s ample suburban land and 46-inch annual rainfall make constructed wetland systems viable and self-sustaining.'
+    scoreExplanation: 'Tampa Bay\'s ongoing seagrass crisis and recurring red tide events point to nutrient over-enrichment as the primary driver. Constructed Wetlands at the Bay fringe have the highest removal efficiency for nitrogen and phosphorus, the exact nutrients that fuel Karenia brevis blooms and crowd out seagrass. The Tampa Bay Estuary Program has already documented that every pound of nitrogen reduced from the watershed translates to measurable seagrass recovery. The city\'s ample suburban land and 46-inch annual rainfall make constructed wetland systems viable and self-sustaining.'
   },
   {
     id: 'baltimore',
@@ -623,7 +623,7 @@ const CITIES = [
       'stormwater-retention': 68
     },
     recommendedSolution: 'rain-gardens',
-    scoreExplanation: 'Baltimore\'s stormwater management is governed by Maryland\'s Chesapeake Bay TMDL, which specifically targets nitrogen and phosphorus reductions from urban areas. Rain Gardens in residential neighborhoods directly address this mandate by treating the first-flush runoff that carries the highest nutrient concentrations. Baltimore\'s dense rowhome neighborhoods with small front yards represent an ideal spatial context — the city\'s own Rain Check rebate program has demonstrated strong uptake. The 41.9 inches of annual rainfall ensures adequate hydroperiod for biofiltration.'
+    scoreExplanation: 'Baltimore\'s stormwater management is governed by Maryland\'s Chesapeake Bay TMDL, which specifically targets nitrogen and phosphorus reductions from urban areas. Rain Gardens in residential neighborhoods directly address this mandate by treating the first-flush runoff that carries the highest nutrient concentrations. Baltimore\'s dense rowhome neighborhoods with small front yards represent an ideal spatial context, the city\'s own Rain Check rebate program has demonstrated strong uptake. The 41.9 inches of annual rainfall ensures adequate hydroperiod for biofiltration.'
   },
   {
     id: 'norfolk',
@@ -682,7 +682,7 @@ const CITIES = [
       'stormwater-retention': 72
     },
     recommendedSolution: 'living-shorelines',
-    scoreExplanation: 'Norfolk faces an existential coastal flooding crisis — it\'s the fastest-sinking city on the US East Coast, combining 4.8 mm/yr of land subsidence with accelerating sea-level rise. Living Shorelines score highest because they address both the pollution pathway AND the flooding threat simultaneously. Oyster reef and marsh restoration along Norfolk\'s 144 miles of tidal shoreline attenuates wave energy, reduces tidal flooding extent, and filters nutrients from stormwater before they reach the Chesapeake Bay. The city\'s Vision 2100 plan explicitly calls for green shoreline infrastructure as a core adaptation strategy.'
+    scoreExplanation: 'Norfolk faces an existential coastal flooding crisis, it\'s the fastest-sinking city on the US East Coast, combining 4.8 mm/yr of land subsidence with accelerating sea-level rise. Living Shorelines score highest because they address both the pollution pathway AND the flooding threat simultaneously. Oyster reef and marsh restoration along Norfolk\'s 144 miles of tidal shoreline attenuates wave energy, reduces tidal flooding extent, and filters nutrients from stormwater before they reach the Chesapeake Bay. The city\'s Vision 2100 plan explicitly calls for green shoreline infrastructure as a core adaptation strategy.'
   },
   {
     id: 'portland-or',
@@ -741,7 +741,7 @@ const CITIES = [
       'stormwater-retention': 63
     },
     recommendedSolution: 'bioswales',
-    scoreExplanation: 'Portland pioneered the Green Streets bioswale program starting in 2003, demonstrating that vegetated roadside swales reduce CSO volumes by 30% and TSS by 60%+ in monitored sites. The city\'s dense arterial street grid, 36-inch annual rainfall (distributed throughout the year), and existing bioswale maintenance infrastructure make program expansion the most cost-effective intervention. Portland\'s experience is cited in EPA Green Infrastructure guidance as a national model. The city has already installed 2,000+ green street facilities — continuing this proven approach maximizes return on investment.'
+    scoreExplanation: 'Portland pioneered the Green Streets bioswale program starting in 2003, demonstrating that vegetated roadside swales reduce CSO volumes by 30% and TSS by 60%+ in monitored sites. The city\'s dense arterial street grid, 36-inch annual rainfall (distributed throughout the year), and existing bioswale maintenance infrastructure make program expansion the most cost-effective intervention. Portland\'s experience is cited in EPA Green Infrastructure guidance as a national model. The city has already installed 2,000+ green street facilities, continuing this proven approach maximizes return on investment.'
   },
   {
     id: 'san-diego',
@@ -800,7 +800,7 @@ const CITIES = [
       'stormwater-retention': 60
     },
     recommendedSolution: 'permeable-pavement',
-    scoreExplanation: 'San Diego\'s extreme aridity (10.9 in/yr — among the lowest of major US cities) makes moisture-dependent solutions like rain gardens and constructed wetlands poorly suited. Permeable Pavement scores highest because it captures the first-flush runoff that carries the highest pollutant loads after months of dry-weather accumulation on impervious surfaces. San Diego County has an estimated 300 million sq ft of parking surface — converting even 20% to permeable pavement would dramatically reduce bacteria and metals reaching the Pacific. The technology requires minimal water to function and performs well in the coastal Mediterranean climate.'
+    scoreExplanation: 'San Diego\'s extreme aridity (10.9 in/yr, among the lowest of major US cities) makes moisture-dependent solutions like rain gardens and constructed wetlands poorly suited. Permeable Pavement scores highest because it captures the first-flush runoff that carries the highest pollutant loads after months of dry-weather accumulation on impervious surfaces. San Diego County has an estimated 300 million sq ft of parking surface, converting even 20% to permeable pavement would dramatically reduce bacteria and metals reaching the Pacific. The technology requires minimal water to function and performs well in the coastal Mediterranean climate.'
   },
   {
     id: 'jacksonville',
@@ -918,7 +918,7 @@ const CITIES = [
       'stormwater-retention': 75
     },
     recommendedSolution: 'living-shorelines',
-    scoreExplanation: 'Charleston\'s barrier islands and Lowcountry marshes are eroding rapidly, with tidal flooding now occurring 400% more frequently than in 1970. Living Shorelines address the compounding threat of erosion and nutrient pollution simultaneously — restored oyster reefs and marsh grasses filter stormwater runoff while stabilizing the shoreline against tidal erosion. The South Carolina Lowcountry\'s brackish habitat is ideal for oyster reef establishment, and the ACE Basin conservation area provides a model for large-scale implementation.'
+    scoreExplanation: 'Charleston\'s barrier islands and Lowcountry marshes are eroding rapidly, with tidal flooding now occurring 400% more frequently than in 1970. Living Shorelines address the compounding threat of erosion and nutrient pollution simultaneously, restored oyster reefs and marsh grasses filter stormwater runoff while stabilizing the shoreline against tidal erosion. The South Carolina Lowcountry\'s brackish habitat is ideal for oyster reef establishment, and the ACE Basin conservation area provides a model for large-scale implementation.'
   },
   {
     id: 'san-francisco',
@@ -977,7 +977,7 @@ const CITIES = [
       'stormwater-retention': 55
     },
     recommendedSolution: 'living-shorelines',
-    scoreExplanation: 'San Francisco Bay has lost 85% of its historical tidal wetlands since the Gold Rush era, dramatically reducing the Bay\'s natural filtration capacity. Living Shorelines — specifically tidal marsh and eelgrass bed restoration — would recover this filtration function while providing habitat for endangered species like the clapper rail and salt marsh harvest mouse. The Bay\'s sheltered conditions and available restoration sites at the urban-bay interface make this technically feasible. SFEI and the Bay Conservation and Development Commission have identified specific sites capable of supporting 15,000+ acres of new tidal marsh.'
+    scoreExplanation: 'San Francisco Bay has lost 85% of its historical tidal wetlands since the Gold Rush era, dramatically reducing the Bay\'s natural filtration capacity. Living Shorelines, specifically tidal marsh and eelgrass bed restoration, would recover this filtration function while providing habitat for endangered species like the clapper rail and salt marsh harvest mouse. The Bay\'s sheltered conditions and available restoration sites at the urban-bay interface make this technically feasible. SFEI and the Bay Conservation and Development Commission have identified specific sites capable of supporting 15,000+ acres of new tidal marsh.'
   },
   {
     id: 'mobile',
@@ -1036,7 +1036,7 @@ const CITIES = [
       'stormwater-retention': 88
     },
     recommendedSolution: 'constructed-wetlands',
-    scoreExplanation: 'Mobile Bay\'s recurring hypoxia crisis — dissolved oxygen crashing below survival thresholds for fish and shrimp each summer — demands large-scale nutrient removal. Constructed Wetlands at the Bay fringe score highest because Mobile\'s extreme annual rainfall (67.1 inches — highest of all 20 cities) keeps treatment wetlands permanently inundated and biologically active, maximizing denitrification efficiency. The Alabama coastal plain has abundant low-lying land suitable for constructed wetland development at a cost far below northern cities.'
+    scoreExplanation: 'Mobile Bay\'s recurring hypoxia crisis, dissolved oxygen crashing below survival thresholds for fish and shrimp each summer, demands large-scale nutrient removal. Constructed Wetlands at the Bay fringe score highest because Mobile\'s extreme annual rainfall (67.1 inches, highest of all 20 cities) keeps treatment wetlands permanently inundated and biologically active, maximizing denitrification efficiency. The Alabama coastal plain has abundant low-lying land suitable for constructed wetland development at a cost far below northern cities.'
   }
 ];
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ocean Health Atlas — Coastal Green Infrastructure</title>
+  <title>Ocean Health Atlas: Coastal Green Infrastructure</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
@@ -11,6 +11,54 @@
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
+
+  <!-- ─── Landing Modal ─── -->
+  <div class="landing-overlay" id="landingOverlay">
+    <div class="landing-inner">
+      <button class="landing-close" id="landingClose" aria-label="Close">
+        <svg width="13" height="13" viewBox="0 0 14 14" fill="none">
+          <path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="landing-modal-brand">
+        <svg width="24" height="24" viewBox="0 0 30 30" fill="none">
+          <circle cx="15" cy="15" r="13.5" stroke="#2dd4bf" stroke-width="1.4"/>
+          <path d="M3.5 19 Q8 13 15 15.5 Q22 18 26.5 11.5" stroke="#2dd4bf" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <path d="M3.5 22.5 Q9 16.5 15 19 Q21 21.5 26.5 15" stroke="#2dd4bf" stroke-width="1.1" fill="none" stroke-linecap="round" opacity="0.5"/>
+        </svg>
+        <span>Ocean Health Atlas</span>
+      </div>
+
+      <h2 class="landing-modal-title">Mapping Coastal Green Infrastructure</h2>
+      <p class="landing-modal-desc">Explore suitability scores for 7 green infrastructure solutions across 20 major U.S. coastal cities, powered by NOAA, EPA, and USGS data.</p>
+
+      <div class="landing-how">
+        <div class="landing-how-step">
+          <span class="landing-how-num">1</span>
+          <span>Choose a solution type in the left sidebar</span>
+        </div>
+        <div class="landing-how-step">
+          <span class="landing-how-num">2</span>
+          <span>The map colors show suitability scores by region</span>
+        </div>
+        <div class="landing-how-step">
+          <span class="landing-how-num">3</span>
+          <span>Click any city marker for a detailed breakdown</span>
+        </div>
+      </div>
+
+      <div class="landing-modal-actions">
+        <button class="landing-cta" id="enterMapBtn">
+          Explore the Atlas
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <a href="#learn" class="landing-sci-link" id="lcAbout">Learn the science →</a>
+      </div>
+    </div>
+  </div>
 
   <!-- ─── Navigation ─── -->
   <header class="nav-header" id="navHeader">
@@ -25,9 +73,11 @@
         <span class="nav-title">Ocean Health Atlas</span>
       </div>
       <nav class="nav-links">
-        <a href="#app-shell" class="nav-link">Map</a>
+        <a href="#app-shell" class="nav-link" id="navMapLink">Map</a>
         <a href="#learn" class="nav-link">Science</a>
+        <a href="#solutions" class="nav-link">Solutions</a>
         <a href="#methodology" class="nav-link">Methodology</a>
+        <button class="nav-about-btn" id="openLanding">About</button>
         <span class="nav-badge">2024 Data</span>
       </nav>
     </div>
@@ -71,6 +121,16 @@
       </div>
     </aside>
 
+    <!-- Sidebar toggle tab -->
+    <button class="sidebar-toggle-btn" id="sidebarToggle" title="Toggle sidebar">
+      <svg class="toggle-icon-open" width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <svg class="toggle-icon-closed" width="14" height="14" viewBox="0 0 14 14" fill="none" style="display:none">
+        <path d="M5 2l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+
     <!-- City Detail Panel (slides from right) -->
     <div class="city-panel" id="cityPanel">
       <div class="panel-top-bar">
@@ -88,15 +148,6 @@
 
     <!-- Map container -->
     <div id="map"></div>
-
-    <!-- Floating map controls -->
-    <div class="map-controls">
-      <button class="map-ctrl-btn" id="zoomCoast" title="Fit coastal view">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-          <path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </button>
-    </div>
 
     <!-- Data attribution -->
     <div class="map-data-note">
@@ -133,7 +184,7 @@
             </svg>
           </div>
           <h3 class="edu-card-title">What Are Phytoplankton?</h3>
-          <p class="edu-card-body">Microscopic photosynthetic organisms that form the base of nearly all marine food webs. Despite being invisible to the naked eye, their collective photosynthesis produces <strong>50–80% of Earth's oxygen</strong> — more than all terrestrial forests combined. There are ~5,000 known species, from diatoms to cyanobacteria.</p>
+          <p class="edu-card-body">Microscopic photosynthetic organisms that form the base of nearly all marine food webs. Despite being invisible to the naked eye, their collective photosynthesis produces <strong>50–80% of Earth's oxygen</strong>, more than all terrestrial forests combined. There are roughly 5,000 known species, from diatoms to cyanobacteria.</p>
           <div class="edu-stat-chip">
             <span class="stat-val">50–80%</span>
             <span class="stat-lbl">of Earth's oxygen produced at sea</span>
@@ -150,7 +201,7 @@
             </svg>
           </div>
           <h3 class="edu-card-title">Carbon Cycle Powerhouses</h3>
-          <p class="edu-card-body">Through photosynthesis, phytoplankton absorb an estimated <strong>2.5 billion tonnes of CO₂ per year</strong> — rivaling all terrestrial plants combined. When they die, much of this carbon sinks to the ocean floor, sequestering it for centuries in what scientists call the "biological carbon pump."</p>
+          <p class="edu-card-body">Through photosynthesis, phytoplankton absorb an estimated <strong>2.5 billion tonnes of CO₂ per year</strong>, rivaling all terrestrial plants combined. When they die, much of this carbon sinks to the ocean floor, sequestering it for centuries in what scientists call the "biological carbon pump."</p>
           <div class="edu-stat-chip">
             <span class="stat-val">2.5 Gt</span>
             <span class="stat-lbl">CO₂ sequestered annually by marine phytoplankton</span>
@@ -167,7 +218,7 @@
             </svg>
           </div>
           <h3 class="edu-card-title">The Threat: Nutrient Pollution</h3>
-          <p class="edu-card-body">Excess nitrogen and phosphorus from stormwater, fertilizers, and sewage overflows trigger harmful algal blooms (HABs). These blooms deplete oxygen and create hypoxic "dead zones." The Gulf of Mexico dead zone — driven by Mississippi River nutrient loading — covers an average of <strong>5,770 mi²</strong> annually, larger than Connecticut.</p>
+          <p class="edu-card-body">Excess nitrogen and phosphorus from stormwater, fertilizers, and sewage overflows trigger harmful algal blooms (HABs). These blooms deplete oxygen and create hypoxic "dead zones." The Gulf of Mexico dead zone, driven by Mississippi River nutrient loading, covers an average of <strong>5,770 mi²</strong> annually, larger than Connecticut.</p>
           <div class="edu-stat-chip red">
             <span class="stat-val">5,770 mi²</span>
             <span class="stat-lbl">Gulf of Mexico dead zone, annual average (LUMCON/NOAA)</span>
@@ -184,7 +235,7 @@
             </svg>
           </div>
           <h3 class="edu-card-title">Green Infrastructure as the Fix</h3>
-          <p class="edu-card-body">Green infrastructure intercepts stormwater before it reaches coastal waters, removing up to <strong>85% of nitrogen</strong> and <strong>60–80% of phosphorus</strong> through biological and physical filtration. Constructed wetlands, bioswales, and living shorelines restore natural hydrology, supporting phytoplankton communities at healthy densities — not the explosive bloom densities that cause dead zones.</p>
+          <p class="edu-card-body">Green infrastructure intercepts stormwater before it reaches coastal waters, removing up to <strong>85% of nitrogen</strong> and <strong>60–80% of phosphorus</strong> through biological and physical filtration. Constructed wetlands, bioswales, and living shorelines restore natural hydrology, supporting phytoplankton communities at healthy densities rather than the explosive bloom densities that cause dead zones.</p>
           <div class="edu-stat-chip green">
             <span class="stat-val">Up to 85%</span>
             <span class="stat-lbl">nitrogen removal efficiency (EPA, 2023)</span>
@@ -223,6 +274,94 @@
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <!-- ─── Solutions Gallery ─── -->
+  <section class="sol-gallery-section" id="solutions">
+    <div class="sol-gallery-container">
+
+      <div class="section-header">
+        <div class="section-eyebrow">GREEN INFRASTRUCTURE SOLUTIONS</div>
+        <h2 class="section-title">7 Approaches to Coastal Resilience</h2>
+        <p class="section-subtitle">Each solution intercepts stormwater at a different point in the urban water cycle. The right choice depends on land availability, rainfall patterns, and the specific pollutants driving local water quality problems.</p>
+      </div>
+
+      <div class="sol-gallery-grid">
+
+        <div class="sol-card">
+          <div class="sol-img-wrap" data-name="Rain Gardens">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Rain_garden_P6100119.JPG" alt="Rain garden with native plantings" loading="lazy" onerror="this.closest('.sol-img-wrap').classList.add('img-failed')">
+          </div>
+          <div class="sol-card-body">
+            <h3 class="sol-card-name">Rain Gardens</h3>
+            <p class="sol-card-desc">Shallow, planted depressions that collect runoff from rooftops and pavement. Water pools briefly then filters down through engineered soil and gravel layers, where plant roots and soil bacteria remove pollutants. The basin drains completely between storms, so it handles the next event at full capacity.</p>
+          </div>
+        </div>
+
+        <div class="sol-card">
+          <div class="sol-img-wrap" data-name="Bioswales">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Bioswale_in_Portland%2C_Oregon.jpg" alt="Street bioswale in Portland, Oregon" loading="lazy" onerror="this.closest('.sol-img-wrap').classList.add('img-failed')">
+          </div>
+          <div class="sol-card-body">
+            <h3 class="sol-card-name">Bioswales</h3>
+            <p class="sol-card-desc">Vegetated channels positioned along roads and parking lots to intercept runoff and slow its flow. Water moves through dense plantings while sediment settles out and dissolved pollutants are absorbed by plant roots and soil microbes. Portland has installed more than 2,000 bioswales along city streets since 2003, reducing combined sewer overflows by 30%.</p>
+          </div>
+        </div>
+
+        <div class="sol-card">
+          <div class="sol-img-wrap" data-name="Permeable Pavement">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Pervious_Concrete_Close-up.jpg" alt="Close-up of pervious concrete surface" loading="lazy" onerror="this.closest('.sol-img-wrap').classList.add('img-failed')">
+          </div>
+          <div class="sol-card-body">
+            <h3 class="sol-card-name">Permeable Pavement</h3>
+            <p class="sol-card-desc">Paving with an open, porous structure that lets water pass straight through rather than pooling on the surface. Beneath the pavement, a gravel storage bed holds water until it infiltrates into the ground. Best suited for parking lots and driveways where large areas of impervious surface generate high runoff volumes.</p>
+          </div>
+        </div>
+
+        <div class="sol-card">
+          <div class="sol-img-wrap" data-name="Green Roofs">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Green_Roof_on_Chicago_City_Hall.jpg" alt="Green roof on Chicago City Hall" loading="lazy" onerror="this.closest('.sol-img-wrap').classList.add('img-failed')">
+          </div>
+          <div class="sol-card-body">
+            <h3 class="sol-card-name">Green Roofs</h3>
+            <p class="sol-card-desc">Rooftop systems built from a waterproof membrane, drainage layer, engineered growing medium, and living plants. They absorb the first inch or more of rainfall before any water leaves the roof, cutting peak runoff significantly. In dense cities where land is scarce, green roofs turn millions of square feet of impervious rooftop into functioning stormwater infrastructure.</p>
+          </div>
+        </div>
+
+        <div class="sol-card">
+          <div class="sol-img-wrap" data-name="Constructed Wetlands">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Constructed_wetland.jpg" alt="Constructed wetland with marsh vegetation" loading="lazy" onerror="this.closest('.sol-img-wrap').classList.add('img-failed')">
+          </div>
+          <div class="sol-card-body">
+            <h3 class="sol-card-name">Constructed Wetlands</h3>
+            <p class="sol-card-desc">Engineered shallow basins planted with marsh grasses and sedges that treat stormwater the same way natural wetlands do. As water moves slowly through the basin, particles settle, nutrients are taken up by plants, and microbial communities in the root zone break down contaminants. Among the most effective systems for removing nitrogen and phosphorus before they reach coastal water.</p>
+          </div>
+        </div>
+
+        <div class="sol-card">
+          <div class="sol-img-wrap" data-name="Living Shorelines">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Shoreline_stabilization_living_shoreline.jpg" alt="Living shoreline with marsh grass and oyster reef" loading="lazy" onerror="this.closest('.sol-img-wrap').classList.add('img-failed')">
+          </div>
+          <div class="sol-card-body">
+            <h3 class="sol-card-name">Living Shorelines</h3>
+            <p class="sol-card-desc">Natural stabilization of eroding coastlines using marsh plantings, oyster reefs, coconut fiber logs, and sometimes low stone structures. Rather than blocking waves with a hard seawall, living shorelines let energy dissipate through vegetation while building habitat for fish, birds, and invertebrates. They also filter nutrient-laden runoff as it flows from land to sea.</p>
+          </div>
+        </div>
+
+        <div class="sol-card">
+          <div class="sol-img-wrap" data-name="Stormwater Retention">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Retention_basin.jpg" alt="Stormwater retention basin" loading="lazy" onerror="this.closest('.sol-img-wrap').classList.add('img-failed')">
+          </div>
+          <div class="sol-card-body">
+            <h3 class="sol-card-name">Stormwater Retention Basins</h3>
+            <p class="sol-card-desc">Permanent ponds that collect large volumes of runoff and release it slowly over 24 to 72 hours at a rate the downstream channel can handle. As water sits in the basin, suspended sediment and attached pollutants settle to the bottom. Vegetated buffers around the perimeter provide additional filtration and habitat for wildlife.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <p class="sol-photo-credit">Photos: Wikimedia Commons / CC</p>
     </div>
   </section>
 

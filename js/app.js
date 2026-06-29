@@ -22,7 +22,6 @@ window.APP = (function () {
       item.className = 'solution-item';
       item.dataset.id = sol.id;
       item.innerHTML = `
-        <div class="solution-item-icon">${sol.icon}</div>
         <div class="solution-item-text">
           <span class="solution-item-name">${sol.name}</span>
           <span class="solution-item-tagline">${sol.tagline}</span>
@@ -67,7 +66,7 @@ window.APP = (function () {
     if (!card || !sol) return;
 
     card.innerHTML = `
-      <div class="sdcard-title">${sol.icon} ${sol.name}</div>
+      <div class="sdcard-title">${sol.name}</div>
       <p>${sol.description}</p>
       <div class="sdcard-pills">
         <span class="sdcard-pill green">${sol.pollutantReduction.split(',')[0]}</span>
@@ -127,7 +126,7 @@ window.APP = (function () {
         ${isRec
           ? `<div class="panel-recommended-badge">✦ Top recommended solution for ${city.name}</div>`
           : recSol
-            ? `<div style="font-size:11px;color:var(--text-muted);margin-top:10px;">Top recommendation: <span style="color:var(--teal)">${recSol.icon} ${recSol.name}</span></div>`
+            ? `<div style="font-size:11px;color:var(--text-muted);margin-top:10px;">Top recommendation: <span style="color:var(--teal)">${recSol.name}</span></div>`
             : ''
         }
       </div>
@@ -177,7 +176,7 @@ window.APP = (function () {
       <div class="panel-section">
         <div class="panel-section-title">SELECTED SOLUTION: ${sol.name.toUpperCase()}</div>
         <div class="panel-solution-info">
-          <div class="panel-solution-name">${sol.icon} ${sol.name}</div>
+          <div class="panel-solution-name">${sol.name}</div>
           <div class="panel-solution-desc">${sol.description}</div>
           <div class="panel-solution-stats">
             <div class="pss-row">
@@ -222,7 +221,6 @@ window.APP = (function () {
               border:1px solid ${isActive ? 'rgba(45,212,191,0.2)' : 'transparent'};
               cursor:pointer;
             " onclick="APP.setSolutionPublic('${sid}')">
-              <span style="font-size:12px;width:16px">${s.icon}</span>
               <span style="font-size:12px;color:var(--text-secondary);flex:1">${s.name}</span>
               <div style="flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,0.08);overflow:hidden">
                 <div style="width:${sc}%;height:100%;border-radius:2px;background:${bc}"></div>
@@ -255,12 +253,6 @@ window.APP = (function () {
     document.getElementById('panelBackLabel').addEventListener('click', closePanel);
 
     // Zoom to coastal US
-    document.getElementById('zoomCoast').addEventListener('click', fitCoastalView);
-
-    // Close panel on map click (if not clicking a marker/county)
-    document.getElementById('map').addEventListener('click', e => {
-      if (e.target.id === 'map') closePanel();
-    });
 
     // Scroll-based nav highlight
     const navEl = document.getElementById('navHeader');
@@ -333,7 +325,6 @@ function init() {
       item.className = 'solution-item';
       item.dataset.id = sol.id;
       item.innerHTML = `
-        <div class="solution-item-icon">${sol.icon}</div>
         <div class="solution-item-text">
           <span class="solution-item-name">${sol.name}</span>
           <span class="solution-item-tagline">${sol.tagline}</span>
@@ -366,7 +357,7 @@ function init() {
     const card = document.getElementById('solutionDetailCard');
     if (!card || !sol) return;
     card.innerHTML = `
-      <div class="sdcard-title">${sol.icon} ${sol.name}</div>
+      <div class="sdcard-title">${sol.name}</div>
       <p>${sol.description}</p>
       <div class="sdcard-pills">
         <span class="sdcard-pill green">${sol.pollutantReduction.split(',')[0]}</span>
@@ -380,6 +371,7 @@ function init() {
     _selectedCityId = cityId;
     renderCityPanelFn(cityId, _activeSolution, true);
     flyToCity(CITY_BY_ID[cityId]);
+    if (window.highlightCityCounties) window.highlightCityCounties(cityId);
   }
 
   function renderCityPanelFn(cityId, solutionId, openPanel) {
@@ -427,7 +419,7 @@ function init() {
         ${isRec
           ? `<div class="panel-recommended-badge">✦ Top recommended solution for ${city.name}</div>`
           : recSol
-            ? `<div style="font-size:11px;color:var(--text-muted);margin-top:10px;">Top recommendation: <span style="color:var(--teal)">${recSol.icon} ${recSol.name}</span></div>`
+            ? `<div style="font-size:11px;color:var(--text-muted);margin-top:10px;">Top recommendation: <span style="color:var(--teal)">${recSol.name}</span></div>`
             : ''}
       </div>
 
@@ -453,7 +445,7 @@ function init() {
       <div class="panel-section">
         <div class="panel-section-title">SELECTED: ${sol.name.toUpperCase()}</div>
         <div class="panel-solution-info">
-          <div class="panel-solution-name">${sol.icon} ${sol.name}</div>
+          <div class="panel-solution-name">${sol.name}</div>
           <div class="panel-solution-desc">${sol.description}</div>
           <div class="panel-solution-stats">
             <div class="pss-row"><span>Estimated cost</span><span>${city.implementationCost[solutionId]}</span></div>
@@ -492,6 +484,7 @@ function init() {
   function closePanelFn() {
     document.getElementById('cityPanel').classList.remove('open');
     _selectedCityId = null;
+    if (window.highlightCityCounties) window.highlightCityCounties(null);
     setTimeout(() => {
       const c = document.getElementById('panelContent');
       if (c) c.innerHTML = '';
@@ -501,12 +494,68 @@ function init() {
   function bindUIFn() {
     document.getElementById('panelCloseBtn').addEventListener('click', closePanelFn);
     document.getElementById('panelBackLabel').addEventListener('click', closePanelFn);
-    document.getElementById('zoomCoast').addEventListener('click', fitCoastalView);
+
+    // Map nav link scrolls to exact top of page
+    const navMapLink = document.getElementById('navMapLink');
+    if (navMapLink) navMapLink.addEventListener('click', e => {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
     const navEl = document.getElementById('navHeader');
     window.addEventListener('scroll', () => {
       navEl.style.background = window.scrollY > 10
         ? 'rgba(6,12,28,0.97)' : 'rgba(6,12,28,0.92)';
     });
+
+    // Sidebar toggle
+    const sidebarToggle = document.getElementById('sidebarToggle');
+    const sidebar = document.getElementById('sidebar');
+    if (sidebarToggle && sidebar) {
+      sidebarToggle.addEventListener('click', () => {
+        const isCollapsed = sidebar.classList.toggle('collapsed');
+        sidebarToggle.classList.toggle('collapsed', isCollapsed);
+        const openIcon   = sidebarToggle.querySelector('.toggle-icon-open');
+        const closedIcon = sidebarToggle.querySelector('.toggle-icon-closed');
+        if (openIcon)   openIcon.style.display   = isCollapsed ? 'none'  : '';
+        if (closedIcon) closedIcon.style.display = isCollapsed ? ''      : 'none';
+      });
+    }
+
+    // Landing modal
+    const overlay = document.getElementById('landingOverlay');
+
+    function enterMap() {
+      if (!overlay) return;
+      overlay.classList.add('fade-out');
+      setTimeout(() => { overlay.style.display = 'none'; }, 320);
+    }
+
+    function openLandingModal() {
+      if (!overlay) return;
+      overlay.style.display = 'flex';
+      requestAnimationFrame(() => overlay.classList.remove('fade-out'));
+    }
+
+    const enterBtn = document.getElementById('enterMapBtn');
+    if (enterBtn) enterBtn.addEventListener('click', enterMap);
+
+    const closeBtn = document.getElementById('landingClose');
+    if (closeBtn) closeBtn.addEventListener('click', enterMap);
+
+    const aboutLink = document.getElementById('lcAbout');
+    if (aboutLink) aboutLink.addEventListener('click', enterMap);
+
+    // Click backdrop to dismiss
+    if (overlay) overlay.addEventListener('click', e => {
+      if (e.target === overlay) enterMap();
+    });
+
+    // Nav "About" button reopens modal
+    const openBtn = document.getElementById('openLanding');
+    if (openBtn) openBtn.addEventListener('click', openLandingModal);
+
+    // Modal always shows on page load
   }
 
   // Override APP public methods with working references
