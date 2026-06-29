@@ -569,9 +569,31 @@ function init() {
       buildSolutionListFn();
       setSolutionFn('living-shorelines', false);
       bindUIFn();
+      loadWikiImages();
     }
   };
 })();
+
+function loadWikiImages() {
+  document.querySelectorAll('img[data-wiki]').forEach(img => {
+    const article = img.getAttribute('data-wiki');
+    fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(article))
+      .then(r => r.json())
+      .then(data => {
+        const wrap = img.closest('.sol-img-wrap');
+        if (data.thumbnail && data.thumbnail.source) {
+          img.src = data.thumbnail.source;
+          img.onerror = () => { if (wrap) wrap.classList.add('img-failed'); };
+        } else {
+          if (wrap) wrap.classList.add('img-failed');
+        }
+      })
+      .catch(() => {
+        const wrap = img.closest('.sol-img-wrap');
+        if (wrap) wrap.classList.add('img-failed');
+      });
+  });
+}
 
 document.addEventListener('DOMContentLoaded', () => {
   window.APP._boot();
