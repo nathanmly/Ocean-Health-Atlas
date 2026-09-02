@@ -1,5 +1,7 @@
 // ─── Map Module ───────────────────────────────────────────────────────────────
 
+const CARTO_API_KEY = 'cb1_2rrl_1_1528a7215995bda204be25b5';
+
 let map = null;
 let countyLayer = null;
 let currentSolution = 'living-shorelines';
@@ -16,7 +18,7 @@ function initMap() {
     preferCanvas: false
   });
 
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+  L.tileLayer(`https://{s}.basemaps.cartocdn.com/rastertiles/dark_all/{z}/{x}/{y}{r}.png?key=${CARTO_API_KEY}`, {
     attribution: '© OpenStreetMap contributors © CARTO',
     subdomains: 'abcd',
     maxZoom: 19
